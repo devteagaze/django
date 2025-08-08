@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>DROGARIAS FRANÇA</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #e3f2fd, #ffffff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background-color: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      width: 400px;
+    }
+
+    h1 {
+      color: #1976d2;
+      text-align: center;
+    }
+
+    .produto {
+      background-color: #e3f2fd;
+      margin: 10px 0;
+      padding: 15px;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .produto:hover {
+      transform: scale(1.03);
+      background-color: #bbdefb;
+    }
+
+    .produto span {
+      font-weight: bold;
+      color: #0d47a1;
+    }
+
+    .produto button {
+      background-color: #388e3c;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .produto button:hover {
+      background-color: #2e7d32;
+    }
+
+    #carrinho {
+      margin-top: 25px;
+      background-color: #f3f3f3;
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    #carrinho h2 {
+      font-size: 18px;
+      color: #1976d2;
+      margin-bottom: 10px;
+    }
+
+    #itens {
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    #total {
+      font-weight: bold;
+      color: #2e7d32;
+    }
+
+    #finalizar {
+      margin-top: 10px;
+      background-color: #c62828;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      transition: 0.3s;
+    }
+
+    #finalizar:hover {
+      background-color: #b71c1c;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>DROGARIAS FRANÇA</h1>
+
+    <div class="produto">
+      <span>Ice dos Crias - R$ 40,00</span>
+      <button onclick="adicionar('Ice dos Crias', 40)">Adicionar</button>
+    </div>
+
+    <div class="produto">
+      <span>Da Boa - R$ 30,00</span>
+      <button onclick="adicionar('Da Boa', 30)">Adicionar</button>
+    </div>
+
+      <div class="produto">
+      <span> Onda maxima - R$ 70,00</span>
+      <button onclick="adicionar('Onda maxima', 70)">Adicionar</button>
+    </div>produtos
+
+    <div id="carrinho">
+      <h2>Carrinho de Compras</h2>
+      <div id="itens">Nenhum item no carrinho.</div>
+      <div id="total">Total: R$ 0,00</div>
+      <button id="finalizar" onclick="finalizarCompra()">Finalizar Compra</button>
+    </div>
+  </div>
+
+  <script>
+    let carrinho = [];
+    let total = 0;
+
+    function adicionar(nome, preco) {
+      carrinho.push({ nome, preco });
+      total += preco;
+      atualizarCarrinho();
+    }
+
+    function atualizarCarrinho() {
+      const itensDiv = document.getElementById('itens');
+      const totalDiv = document.getElementById('total');
+
+      if (carrinho.length === 0) {
+        itensDiv.innerHTML = "Nenhum item no carrinho.";
+      } else {
+        itensDiv.innerHTML = carrinho.map(item => `• ${item.nome} - R$ ${item.preco},00`).join('<br>');
+      }
+
+      totalDiv.innerHTML = `Total: R$ ${total},00`;
+    }
+
+    function finalizarCompra() {
+      if (carrinho.length === 0) {
+        alert("Seu carrinho está vazio!");
+      } else {
+        alert("Compra finalizada!\nTotal: R$ " + total + ",00");
+        carrinho = [];
+        total = 0;
+        atualizarCarrinho();
+      }
+    }
+  </script>
+</body>
+</html>
+
